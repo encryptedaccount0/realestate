@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealEstatePro | 24/7 Telegram Real Estate Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2a5c7d;
+            --secondary-color: #4a9cc9;
+            --accent-color: #f5a623;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --gray-color: #6c757d;
+            --success-color: #28a745;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .telegram-button {
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .telegram-button:hover {
+            background-color: #0077b5;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background-color: #e69500;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(42, 92, 125, 0.85), rgba(42, 92, 125, 0.9)), url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 10rem 0 6rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s forwards 0.3s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s forwards 0.5s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s forwards 0.7s;
+        }
+
+        .hero-buttons .telegram-button {
+            background-color: #0088cc;
+        }
+
+        .hero-buttons .secondary-button {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .secondary-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Telegram Banner */
+        .telegram-banner {
+            background: linear-gradient(90deg, #0088cc, #24a1e1);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        .telegram-banner-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .telegram-banner i {
+            font-size: 1.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: var(--light-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: white;
+            padding: 2rem 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .results-count {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--gray-color);
+            font-style: italic;
+        }
+
+        /* Portable Homes Section */
+        .portable-homes {
+            padding: 3rem 0 5rem;
+        }
+
+        .homes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .home-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .home-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .home-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .home-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .home-info {
+            padding: 1.5rem;
+        }
+
+        .home-info h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .home-location {
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .home-location a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .home-location a:hover {
+            text-decoration: underline;
+            color: var(--primary-color);
+        }
+
+        .home-description {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .home-price {
+            color: var(--accent-color);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .home-features {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .home-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        .home-feature i {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .home-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .home-actions .telegram-button {
+            flex: 1;
+            justify-content: center;
+        }
+
+        .home-actions .secondary-button {
+            flex: 1;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .home-actions .secondary-button:hover {
+            background-color: #1f4a66;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: var(--light-color);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .testimonial.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Floating Telegram Button */
+        .floating-telegram {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-telegram a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: #0088cc;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .floating-telegram a:hover {
+            background-color: #0077b5;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 136, 204, 0.6);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .modal-form input, .modal-form textarea, .modal-form select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .modal-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .homes-container {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons button {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 1rem;
+            }
+            
+            .home-actions {
+                flex-direction: column;
+            }
+            
+            .floating-telegram {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-telegram a {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                RealEstate<span>Pro</span>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#portable-homes">Portable Homes</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                    <i class="fab fa-telegram"></i> Contact 24/7
+                </button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Telegram Banner -->
+    <div class="telegram-banner">
+        <div class="container telegram-banner-content">
+            <i class="fab fa-telegram"></i>
+            <span><strong>24/7 ADMIN SUPPORT:</strong> Contact our administrator anytime via Telegram for immediate assistance with buying or selling.</span>
+            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                <i class="fab fa-telegram"></i> Message Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Find Your Perfect Family Portable Home</h1>
+            <p>Discover affordable, sustainable, and beautifully designed portable homes perfect for American families. Buy or sell with the nation's most trusted real estate platform. 24/7 Telegram support available.</p>
+            <div class="hero-buttons">
+                <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                    <i class="fab fa-telegram"></i> Contact on Telegram
+                </button>
+                <button class="cta-button secondary-button" onclick="document.getElementById('portable-homes').scrollIntoView({behavior: 'smooth'})">Browse Homes</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose RealEstatePro</h2>
+                <p>We make buying and selling portable homes simple, secure, and successful</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3>Smart Pricing</h3>
+                    <p>Our AI-driven pricing model ensures you get the best value whether buying or selling.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>24/7 Telegram Support</h3>
+                    <p>Instant connection with our administrators anytime, day or night, for all your real estate needs.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-home-heart"></i>
+                    </div>
+                    <h3>Family Focused</h3>
+                    <p>Specializing in homes designed for families with safe, sustainable, and comfortable living spaces.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <h3>Portable Solutions</h3>
+                    <p>Comprehensive relocation services for portable homes, making your move seamless.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-title">Filter by:</div>
+                <button class="filter-btn active" data-filter="all">All Homes</button>
+                <button class="filter-btn" data-filter="state:california">California</button>
+                <button class="filter-btn" data-filter="state:texas">Texas</button>
+                <button class="filter-btn" data-filter="state:colorado">Colorado</button>
+                <button class="filter-btn" data-filter="bedrooms:3">3+ Bedrooms</button>
+                <button class="filter-btn" data-filter="price:under250">Under $250K</button>
+                <button class="filter-btn" data-filter="price:250-400">$250K-$400K</button>
+            </div>
+            <div class="results-count">
+                Showing <span id="propertyCount">12</span> of 12 properties
+            </div>
+        </div>
+    </section>
+
+    <!-- Portable Homes Section -->
+    <section class="portable-homes" id="portable-homes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Portable Homes</h2>
+                <p>Perfectly designed for modern family living across the United States</p>
+            </div>
+            <div class="homes-container">
+                <!-- Home 1 -->
+                <div class="home-card animate-on-scroll" data-state="california" data-bedrooms="3" data-price="289500">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">New Listing</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Modern Eco Cottage</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/123+Green+Valley+Road,+Sacramento,+CA+95834" target="_blank">123 Green Valley Road, Sacramento, CA 95834</a>
+                        </div>
+                        <p class="home-description">A sustainable 3-bedroom portable home with solar panels, rainwater collection system, and energy-efficient appliances. Perfect for eco-conscious families.</p>
+                        <div class="home-price">$289,500</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,450 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Modern Eco Cottage')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 2 -->
+                <div class="home-card animate-on-scroll" data-state="texas" data-bedrooms="4" data-price="325000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Family Favorite</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Texas Ranch Retreat</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/456+Prairie+View+Drive,+Austin,+TX+78745" target="_blank">456 Prairie View Drive, Austin, TX 78745</a>
+                        </div>
+                        <p class="home-description">Spacious 4-bedroom portable home with open floor plan, large porch, and energy-efficient design. Located in a family-friendly community.</p>
+                        <div class="home-price">$325,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>4 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>3 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,850 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Texas Ranch Retreat')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 3 -->
+                <div class="home-card animate-on-scroll" data-state="colorado" data-bedrooms="2" data-price="219000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1567496898669-ee935f003f30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Mountain View</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Rocky Mountain Escape</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/789+Alpine+Trail,+Denver,+CO+80202" target="_blank">789 Alpine Trail, Denver, CO 80202</a>
+                        </div>
+                        <p class="home-description">Stylish 2-bedroom portable home perfect for small families or couples. Features mountain views, modern kitchen, and energy-efficient heating.</p>
+                        <div class="home-price">$219,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>2 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>1 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,050 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>1 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Rocky Mountain Escape')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 4 -->
+                <div class="home-card animate-on-scroll" data-state="california" data-bedrooms="3" data-price="275000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Coastal Living</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>California Beach Bungalow</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/321+Ocean+Breeze+Lane,+San+Diego,+CA+92109" target="_blank">321 Ocean Breeze Lane, San Diego, CA 92109</a>
+                        </div>
+                        <p class="home-description">Beautiful 3-bedroom portable home just minutes from the beach. Features outdoor living space, modern kitchen, and coastal-inspired design.</p>
+                        <div class="home-price">$275,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,350 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('California Beach Bungalow')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 5 -->
+                <div class="home-card animate-on-scroll" data-state="texas" data-bedrooms="4" data-price="295000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Modern Design</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Urban Texas Family Home</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/654+Metro+Avenue,+Houston,+TX+77002" target="_blank">654 Metro Avenue, Houston, TX 77002</a>
+                        </div>
+                        <p class="home-description">Contemporary 4-bedroom portable home in urban setting. Features smart home technology, open floor plan, and energy-efficient systems.</p>
+                        <div class="home-price">$295,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>4 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2.5 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,700 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Urban Texas Family Home')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 6 -->
+                <div class="home-card animate-on-scroll" data-state="colorado" data-bedrooms="3" data-price="265000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Ski Access</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Colorado Mountain Lodge</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/987+Snowpeak+Road,+Aspen,+CO+81611" target="_blank">987 Snowpeak Road, Aspen, CO 81611</a>
+                        </div>
+                        <p class="home-description">Cozy 3-bedroom portable home with rustic charm and modern amenities. Perfect for outdoor enthusiasts with easy access to skiing and hiking.</p>
+                        <div class="home-price">$265,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,400 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Colorado Mountain Lodge')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 7 -->
+                <div class="home-card animate-on-scroll" data-state="california" data-bedrooms="2" data-price="235000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Wine Country</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Napa Valley Cottage</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/147+Vineyard+Way,+Napa,+CA+94558" target="_blank">147 Vineyard Way, Napa, CA 94558</a>
+                        </div>
+                        <p class="home-description">Charming 2-bedroom portable home in wine country. Features vineyard views, outdoor patio, and energy-efficient design.</p>
+                        <div class="home-price">$235,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>2 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>1.5 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,100 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>1 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Napa Valley Cottage')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 8 -->
+                <div class="home-card animate-on-scroll" data-state="texas" data-bedrooms="3" data-price="255000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Lakefront</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Texas Lake House</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/852+Lakeshore+Drive,+Dallas,+TX+75201" target="_blank">852 Lakeshore Drive, Dallas, TX 75201</a>
+                        </div>
+                        <p class="home-description">Beautiful 3-bedroom portable home with lake access. Features large deck, modern kitchen, and family-friendly layout.</p>
+                        <div class="home-price">$255,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,300 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Texas Lake House')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 9 -->
+                <div class="home-card animate-on-scroll" data-state="colorado" data-bedrooms="4" data-price="345000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Luxury</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Colorado Luxury Retreat</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/753+Evergreen+Circle,+Boulder,+CO+80302" target="_blank">753 Evergreen Circle, Boulder, CO 80302</a>
+                        </div>
+                        <p class="home-description">Premium 4-bedroom portable home with high-end finishes, smart home automation, and panoramic mountain views.</p>
+                        <div class="home-price">$345,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>4 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>3.5 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>2,100 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>3 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Colorado Luxury Retreat')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 10 -->
+                <div class="home-card animate-on-scroll" data-state="california" data-bedrooms="3" data-price="315000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Tech Ready</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Silicon Valley Smart Home</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/159+Innovation+Drive,+San+Jose,+CA+95110" target="_blank">159 Innovation Drive, San Jose, CA 95110</a>
+                        </div>
+                        <p class="home-description">Modern 3-bedroom portable home with full smart home integration, solar panels, and electric vehicle charging station.</p>
+                        <div class="home-price">$315,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2.5 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,600 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Silicon Valley Smart Home')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 11 -->
+                <div class="home-card animate-on-scroll" data-state="texas" data-bedrooms="2" data-price="195000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Starter Home</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Affordable Texas Starter</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/741+Sunset+Boulevard,+San+Antonio,+TX+78205" target="_blank">741 Sunset Boulevard, San Antonio, TX 78205</a>
+                        </div>
+                        <p class="home-description">Perfect 2-bedroom starter home for new families. Features modern kitchen, energy-efficient systems, and low maintenance yard.</p>
+                        <div class="home-price">$195,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>2 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>1 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>950 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>1 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Affordable Texas Starter')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home 12 -->
+                <div class="home-card animate-on-scroll" data-state="colorado" data-bedrooms="3" data-price="285000">
+                    <div class="home-image" style="background-image: url('https://images.unsplash.com/photo-1567496898669-ee935f003f30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="home-badge">Solar Powered</div>
+                    </div>
+                    <div class="home-info">
+                        <h3>Efficient Colorado Home</h3>
+                        <div class="home-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <a href="https://www.google.com/maps/search/369+Sustainable+Way,+Fort+Collins,+CO+80521" target="_blank">369 Sustainable Way, Fort Collins, CO 80521</a>
+                        </div>
+                        <p class="home-description">Net-zero energy 3-bedroom portable home with full solar array, geothermal heating, and sustainable materials throughout.</p>
+                        <div class="home-price">$285,000</div>
+                        <div class="home-features">
+                            <div class="home-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bed</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bath</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,500 sqft</span>
+                            </div>
+                            <div class="home-feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="home-actions">
+                            <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')">
+                                <i class="fab fa-telegram"></i> Inquire on Telegram
+                            </button>
+                            <button class="secondary-button" onclick="openScheduleModal('Efficient Colorado Home')">
+                                <i class="fas fa-calendar-alt"></i> Schedule Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Real stories from families who found their perfect portable home</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial active" id="testimonial1">
+                    <div class="testimonial-text">
+                        "RealEstatePro made finding our portable family home so easy. The 24/7 Telegram support was incredible - I messaged at 10 PM and got an immediate response! We found a beautiful 3-bedroom home that fit our budget perfectly."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Portland, OR</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial" id="testimonial2">
+                    <div class="testimonial-text">
+                        "Selling our portable home was a breeze with RealEstatePro. The Telegram contact made communication so fast and easy. They handled all the paperwork and found a buyer within two weeks. Highly recommend!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Austin, TX</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial" id="testimonial3">
+                    <div class="testimonial-text">
+                        "As a first-time home buyer, I was nervous about the process. But the 24/7 Telegram support gave me confidence - questions answered anytime! I found a perfect 2-bedroom portable home that's both affordable and stylish."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jessica Miller">
+                        </div>
+                        <div class="author-info">
+                            <h4>Jessica Miller</h4>
+                            <p>Denver, CO</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RealEstatePro</h3>
+                    <p>America's premier platform for buying and selling portable family homes. We connect families with their perfect living spaces across the United States with 24/7 Telegram support.</p>
+                    <button class="telegram-button" onclick="window.open('https://t.me/privatecontactadministrator', '_blank')" style="margin-top: 1rem;">
+                        <i class="fab fa-telegram"></i> Contact 24/7 on Telegram
+                    </button>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#features"><i class="fas fa-star"></i> Why Choose Us</a></li>
+                        <li><a href="#portable-homes"><i class="fas fa-search"></i> Browse Homes</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-comment"></i> Testimonials</a></li>
+                        <li><a href="#" onclick="openScheduleModal('General Inquiry')"><i class="fas fa-calendar-alt"></i> Schedule Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us 24/7</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/privatecontactadministrator" target="_blank"><i class="fab fa-telegram"></i> Telegram: @privatecontactadministrator</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 1234 Home Street, Suite 567</a></li>
+                        <li><a href="tel:+15551234567"><i class="fas fa-phone"></i> (555) 123-4567</a></li>
+                        <li><a href="mailto:info@realestatepro.com"><i class="fas fa-envelope"></i> info@realestatepro.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> 24/7 Telegram Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RealEstatePro. All rights reserved. | <a href="#" style="color: #ccc;">Privacy Policy</a> | <a href="#" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Telegram Button -->
+    <div class="floating-telegram">
+        <a href="https://t.me/privatecontactadministrator" target="_blank" title="Chat with Admin 24/7">
+            <i class="fab fa-telegram"></i>
+        </a>
+    </div>
+
+    <!-- Schedule Tour Modal -->
+    <div class="modal" id="scheduleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule a Home Tour</h3>
+                <button class="modal-close" onclick="closeScheduleModal()">&times;</button>
+            </div>
+            <form class="modal-form" id="tourForm">
+                <input type="hidden" id="selectedHome" name="selectedHome" value="">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="tourDate" name="tourDate" required>
+                </div>
+                <div class="form-group">
+                    <select id="tourTime" name="tourTime" required>
+                        <option value="" disabled selected>Preferred Time</option>
+                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                        <option value="afternoon">Afternoon (1 PM - 4 PM)</option>
+                        <option value="evening">Evening (5 PM - 7 PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" placeholder="Additional notes or questions"></textarea>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--gray-color); margin-bottom: 1rem;">
+                    <i class="fas fa-info-circle"></i> After submitting, you'll be redirected to Telegram to confirm with our administrator.
+                </p>
+                <div class="home-actions">
+                    <button type="submit" class="telegram-button" style="flex: 1;">
+                        <i class="fab fa-telegram"></i> Submit & Continue on Telegram
+                    </button>
+                    <button type="button" class="secondary-button" onclick="closeScheduleModal()" style="flex: 1;">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Telegram URL constant
+        const TELEGRAM_URL = 'https://t.me/privatecontactadministrator';
+        
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.querySelector('i').classList.toggle('fa-bars');
+            mobileMenu.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+                mobileMenu.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Testimonial slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            testimonials.forEach(testimonial => {
+                testimonial.classList.remove('active');
+            });
+            
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            testimonials[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Auto slide testimonials every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonials.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Property filtering functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const homeCards = document.querySelectorAll('.home-card');
+        const propertyCount = document.getElementById('propertyCount');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                filterProperties(filterValue);
+            });
+        });
+        
+        function filterProperties(filter) {
+            let visibleCount = 0;
+            
+            homeCards.forEach(card => {
+                const state = card.getAttribute('data-state');
+                const bedrooms = parseInt(card.getAttribute('data-bedrooms'));
+                const price = parseInt(card.getAttribute('data-price'));
+                
+                let showCard = true;
+                
+                if (filter === 'all') {
+                    showCard = true;
+                } else if (filter.startsWith('state:')) {
+                    const stateFilter = filter.split(':')[1];
+                    showCard = state === stateFilter;
+                } else if (filter.startsWith('bedrooms:')) {
+                    const bedFilter = parseInt(filter.split(':')[1]);
+                    showCard = bedrooms >= bedFilter;
+                } else if (filter.startsWith('price:')) {
+                    const priceFilter = filter.split(':')[1];
+                    if (priceFilter === 'under250') {
+                        showCard = price < 250000;
+                    } else if (priceFilter === '250-400') {
+                        showCard = price >= 250000 && price <= 400000;
+                    }
+                }
+                
+                if (showCard) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                    // Add animation class if not already animated
+                    if (!card.classList.contains('animated')) {
+                        card.classList.add('animated');
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            propertyCount.textContent = visibleCount;
+        }
+        
+        // Initialize with all properties shown
+        filterProperties('all');
+
+        // Scroll animation for elements
+        function checkScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        window.addEventListener('load', checkScroll);
+        window.addEventListener('scroll', checkScroll);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Schedule tour modal functions
+        const scheduleModal = document.getElementById('scheduleModal');
+        const tourForm = document.getElementById('tourForm');
+        
+        function openScheduleModal(homeName) {
+            document.getElementById('selectedHome').value = homeName;
+            scheduleModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeScheduleModal() {
+            scheduleModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Form submission handler
+        tourForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                home: document.getElementById('selectedHome').value,
+                date: document.getElementById('tourDate').value,
+                time: document.getElementById('tourTime').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Create a message for Telegram
+            const telegramMessage = `New Tour Request:%0A%0AName: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}%0AHome: ${formData.home}%0ADate: ${formData.date}%0ATime: ${formData.time}%0AMessage: ${formData.message}`;
+            
+            // Close the modal
+            closeScheduleModal();
+            
+            // Redirect to Telegram with pre-filled message
+            window.open(`${TELEGRAM_URL}?text=${telegramMessage}`, '_blank');
+            
+            // Reset form
+            tourForm.reset();
+            
+            // Show confirmation (simulated)
+            alert('Form submitted! You are now being redirected to Telegram to confirm with our administrator.');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === scheduleModal) {
+                closeScheduleModal();
+            }
+        });
+        
+        // Set minimum date for tour date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('tourDate').setAttribute('min', today);
+    </script>
+</body>
+</html>
